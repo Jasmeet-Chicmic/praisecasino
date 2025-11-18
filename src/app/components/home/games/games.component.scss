@@ -1,0 +1,19 @@
+#nav-tabContent {
+    .select-drop {
+        margin-bottom: 10px;
+    }
+}
+
+.game_tab_group  {
+    .slick-arrow {
+        @media (max-width:1800px){
+            top:-66px;           
+        }
+        &.slick-prev {
+            right:85px; 
+        }
+        &.slick-next{
+            right: 51px;
+        }
+    }
+}

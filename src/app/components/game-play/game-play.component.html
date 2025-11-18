@@ -1,0 +1,60 @@
+<app-header [showProgressBar]="true"></app-header>
+<!--End Header END -->
+
+<div class="game_screen">
+    <div class="g_vh d-flex align-items-center">
+        <div class="container-fluid">
+
+            <div class="game_play">
+                <div class="game_hdr d-flex align-items-center justify-content-left justify-content-lg-center text-left text-lg-center">
+                    <h6>{{gameToPlay?.title}}
+                        <!-- <span>rtp 96.33 %</span> -->
+                    </h6>
+                    <div class="game_controls">
+                        <span class="game_timer">{{today | date:'h:mm'}}</span>
+                        <a routerLink="." (click)="fullScreen()" class="full_screen"><img src="assets/img/icons/maximize_icon.svg" alt="" /></a>
+
+                        <a *ngIf="isLoggedIn" routerLink="." class="g_close" (click)="makeFavourite()"><i [ngClass]="{'fa fa-star': true, 'fav': isFavorite}"></i></a>
+
+                        <a routerLink="/" class="g_close"><img src="assets/img/icons/g_close_icon.svg" alt="" /></a>
+                    </div>
+                </div>
+                <div class="game_frame" *ngIf="gameToPlay">
+                    <div class="embed-responsive embed-responsive-16by9">
+
+                        <iframe class="embed-responsive-item" id="iframe" [src]="url | safe"></iframe>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- <app-games-slider [allGames]="allGames" [displayKeys]="displayKeys" (onPlayGame)="playGame($event)" *ngIf="displayKeys?.length>0"></app-games-slider> -->
+
+    <div *ngIf="isLoggedIn" class="game-section recent_games py-0" [ngClass]="displayTabs?'slide_div':null">
+        <!-- <div class="title text-center">
+            <h2>{{currentCategory.name}}</h2>
+        </div> -->
+        <div *ngIf="!ipad" class="container-fluid gaming-tabs" [ngClass]="!displayTabs?'active_remove':null">
+            <app-category-list [categories]="categories" (showTabs)="onShowTab($event)" [initCategory]="currentCategory" [isGamePlay]="true" (onSelectCategory)="filter($event)"></app-category-list>
+            <div class="game_tab_group">
+                <app-games-slider *ngIf="currentCategory.id=='favGames'" [limit]="limit" [allGames]="allGames" [displayKeys]="displayKeys" (onPlayGame)="playGame($event)">
+                </app-games-slider>
+                <app-games-slider *ngIf="currentCategory.id=='recentGames'" [limit]="limit" [allGames]="allGames" [displayKeys]="displayKeys" (onPlayGame)="playGame($event)">
+                </app-games-slider>
+                <app-games-slider *ngIf="currentCategory.id=='newGames'" [limit]="limit" [allGames]="allGames" [displayKeys]="displayKeys" (onPlayGame)="playGame($event)">
+                </app-games-slider>
+                <app-games-slider *ngIf="currentCategory.id=='topGames'" [limit]="limit" [allGames]="allGames" [displayKeys]="displayKeys" (onPlayGame)="playGame($event)">
+                </app-games-slider>
+            </div>
+        </div>
+    </div><!-- End Game Screen -->
+    <!-- </div> -->
+    <ng-template #empty>
+        <div class="title text-center py-4">
+            <h6 class="m-0 pt-4" translate>text.no_games_avaliable</h6>
+        </div>
+    </ng-template>
+
+</div><!-- End Game Screen -->

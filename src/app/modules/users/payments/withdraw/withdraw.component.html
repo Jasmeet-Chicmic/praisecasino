@@ -1,0 +1,120 @@
+<div class="rht_popup_bar">
+    <button *ngIf="step==2" (click)="back()" class="btn-back btn-transparent">
+        <i><img src="assets/img/icons/back_icon.svg" alt="Praise Casino" /></i>
+    </button>
+    <div class="side_header">
+        <h5 translate>title.withdrawal</h5>
+        <button (click)="close()" type="button" class="c_close" data-dismiss="modal" aria-label="Close">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M6.4459 5L9.70027 8.25436C10.0989 8.65304 10.1012 9.29712 9.69918 9.69918C9.29991 10.0985 8.65272 10.0986 8.25436 9.70027L5 6.4459L1.74564 9.70027C1.34696 10.0989 0.702876 10.1012 0.300817 9.69918C-0.0984575 9.29991 -0.0986209 8.65272 0.299735 8.25436L3.5541 5L0.299735 1.74564C-0.0989423 1.34696 -0.101241 0.702876 0.300817 0.300817C0.700092 -0.0984575 1.34728 -0.0986208 1.74564 0.299735L5 3.5541L8.25436 0.299735C8.65304 -0.0989423 9.29712 -0.101241 9.69918 0.300817C10.0985 0.700092 10.0986 1.34728 9.70027 1.74564L6.4459 5Z"
+                    fill="#F34119"></path>
+            </svg>
+        </button>
+    </div>
+
+    <div class="deposit_mid">
+        <form *ngIf="step == 1" [formGroup]="form" class="d-block" (ngSubmit)="stepSkip()">
+            <h6 class="sub-title" translate>
+                title.amount <span *ngIf="methodData" class="btn btn-sm float-right">
+                    <i><img [src]="getUrl(methodData)" width="60px" alt="" /></i>
+                </span>
+            </h6>
+            <div class="form-group">
+                <label >{{'forms.label.your_amount_in' | translate}}  {{ currency| currencySymbol}}</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">{{ currency| currencySymbol}}</span>
+                    </div>
+                    <input (keypress)="invalidAmountMessage=''" type="number" formControlName="amount"
+                        class="input-fields" />
+                </div>
+                <div *ngIf="invalidAmount && methodData" class="change-color text-center">
+                    {{invalidAmountMessage}}
+                </div>
+            </div>
+            <div class="btn-full">
+                <button [disabled]="form.invalid" type="submit" class="btn btn-md btn-primary">
+                    {{'links_text.withdraw' | translate }} <i class="ml-2"><img src="assets/img/icons/arrow-right_icon.svg" width="20" alt=""></i>
+                </button>
+            </div>
+        </form>
+
+        <div *ngIf="step == 2 && (recentUsedMethods || []).length==0" class="d_payment d-scroll">
+            <h6 class="sub-title" translate>title.withdrawal_methods
+                <!-- <span class="btn btn-sm btn-success float-right">{{controls.amount.value |currency:currency:true}}</span> -->
+            </h6>
+            <div *ngIf="(paymentMethods || []).length>0; else noPaymentMethods" class="pay_methods pay_method_list">
+                <div *ngFor="let method of paymentMethods" (click)="processPayment(method)"
+                    class="d-flex align-items-center justify-content-between pay_block">
+                    <i><img [src]="getUrl(method)" width="60px" alt="" /></i>
+                    <div class="pay_info">
+                        <h6>{{getName(method.brand,method) | titlecase}}</h6>
+                        <span>{{method.deposit.min| convertCurrency:[currency,allCurrencies] }} -
+                            {{method.deposit.max| convertCurrency:[currency,allCurrencies] }}
+                            {{currency | currencySymbol}} </span>
+                    </div>
+                </div>
+                <div *ngIf="invalidAmount" class="change-color text-center">
+                    {{invalidAmountMessage}}
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="step == 2 && (recentUsedMethods || []).length>0">
+            <div class="d_payment d-block">
+                <h6 class="sub-title" translate>title.last_pm_used <span
+                        class="btn btn-sm btn-success float-right">{{controls.amount.value |currency:currency:true}}</span>
+                </h6>
+                <div class="pay_methods selected">
+                    <div (click)="processPayment(method)" *ngFor="let method of recentUsedMethods"
+                        class="d-flex align-items-center justify-content-between pay_block">
+                        <i><img [src]="getUrl(method)" width="60px" alt="" /></i>
+                        <div class="pay_info">
+                            <h6>{{getName(method.brand,method) | titlecase}}</h6>
+                            <span>{{method.deposit.min}} - {{method.deposit.max}} {{currency | currencySymbol}} </span>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="sub-title" translate>text.more_payment_methods</h6>
+            </div>
+            <div class="pay_methods pay_lists d-block">
+                <div *ngFor="let method of paymentMethods" (click)="processPayment(method)"
+                    class="d-flex align-items-center justify-content-between pay_block">
+                    <i><img [src]="getUrl(method)" width="60px" alt="" /></i>
+                    <div class="pay_info">
+                        <h6>{{getName(method.brand,method) | titlecase}}</h6>
+                        <span>{{method.deposit.min}} - {{method.deposit.max}} {{currency | currencySymbol}} </span>
+                    </div>
+                </div>
+                <div *ngIf="invalidAmount" class="change-color text-center">
+                    {{invalidAmountMessage}}
+                </div>
+            </div>
+        </div>
+        <div *ngIf="step == 3" class="deposit_success text-center">
+            <figure><img src="assets/img/chacter_success.svg" width="" alt="" /></figure>
+            <h4>{{title}}</h4>
+            <!-- <p>You've successfully made the {{statusData.action}} by {{statusData.payment_system}},<br /> everything is
+            ready for play</p> -->
+            <p [innerHTML]="successMessage"></p>
+            <div (click)="close()" class="btn-full">
+                <button class="btn btn-md btn-primary">
+                    {{'links_text.continue_paly' | translate }}
+                </button>
+            </div>
+        </div><!-- End Successful -->
+
+        <!-- <ul class="d-flex justify-content-center dots w-100">
+            <span *ngFor="let item of [].constructor(3); let i = index">
+                <li [ngClass]="{'active':(i+1)==step}"><span>{{item}}</span></li>
+            </span>
+        </ul> -->
+    </div>
+</div>
+<ng-template #noPaymentMethods>
+    <div class="no-result">
+        <span translate>text.no_pm_avaliable</span>
+    </div>
+</ng-template>

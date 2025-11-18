@@ -1,0 +1,231 @@
+@import '../../../../../assets/css/base.scss';
+
+.input_currency {
+    color:$white-color;
+    position: $relative;
+    background: $black-color15;
+    border:1px solid $black-color14;
+    @include border-radius (8px);
+    @include flexbox;
+    @include align-items (center);
+    padding-right:20px;
+    max-width:240px;
+    input {background-color: $black-color15; color:$white-color; @include border-radius (8px); text-align: right; padding:5px 10px; font-weight: $font-medium; font-size: $f16+1;}
+    .dropdown-toggle{
+        color: $black-light-color;
+        &::after {
+            content: "";
+            background: url(/assets/img/icons/down_arw_white.svg) no-repeat;
+        }
+    }
+    .btn-black {
+        height:auto;
+    }
+}
+
+.d_payment {
+    .sub-title {
+        color:$white-color;
+    }
+    .pay_methods { 
+        @include flexbox;
+        @include flex-wrap (wrap);
+        margin:0 -10px;
+        .pay_block {
+            padding:10px 15px;
+            min-height: 140px;
+            margin:0 10px 20px;
+            background: $black-color15;
+            @include border-radius (7px);
+            max-width:calc(33.33% - 20px);
+            border:1px solid $black-color14;
+            box-shadow: 0 0 20px rgba(0,0,0,.5);
+            @media (max-width:575px){
+                max-width:calc(50% - 20px);
+            }
+            &.active, &:hover {
+                border:1px solid $base-color;
+            }
+            i {
+                img {width: 100%; max-height:60px;}
+            }
+            .price_limit {
+                text-align: center;
+                color: $grey-color2;
+                font-size: $f16;
+                font-weight: $font-medium;
+                margin:12px 0 0;
+            }
+        }
+    }
+}
+
+.selectedPayment{
+    border:1px solid $base-color;
+}
+
+::ng-deep { 
+    .wallat_popup {
+        .input-group {
+            .input-fields{
+                background-color: $black-color15;
+                border:1px solid $black-color14!important;
+                @include border-radius (8px); 
+                color:$white-color; 
+                font-weight: $font-medium; 
+                font-size: $f16;
+                padding: 10px;     
+            }
+        } 
+        .input-fields.custom-select {
+            background: $black-color15 url(../../../../../assets/img/icons/arw_down-white.svg) no-repeat;
+            border:1px solid $black-color14!important;
+            background-position: 93% center;
+            @include border-radius (8px);
+            color:$white-color;
+            font-size: $f16;
+            padding: 10px; 
+        }
+        .histroy_cal {
+            margin-bottom: 20px;
+            @media(min-width:1800){
+                margin-bottom: 30px;
+            }
+            h5 {
+                color:$white-color;
+                font-weight: $font-regular;
+                font-size: $f20+2;
+                @media(min-width:1800){
+                    font-size: $f20+4;
+                }
+            }        
+            .btn {
+                min-width:90px;
+                min-height: 39px;
+                @include border-radius (8px);
+                box-shadow: 0 0 6px rgba(0,0,0,.3);
+                &.btn-cancel {
+                    background: $black-color15;
+                    color:$white-color;
+                }
+                &.show {
+                    background: $base-color;
+                }
+            }
+        }
+        .switch_toggle {           
+            justify-content: flex-start!important;
+            align-items: flex-start!important;
+            margin-top: 30px;
+            flex-direction: row!important;
+        }
+    } 
+}
+
+.slider {
+    background-color: #2e2c31;
+	color:$white-color;
+	position:$absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transition: .4s;
+    -webkit-transition: .4s;
+    &::before {
+        content: "";
+        position:$absolute;
+        height:31px;
+        width:31px;
+        left:5px;
+        bottom:4px;
+        text-indent:7px;
+        padding-left:25px;
+        transition:.4s;
+        -webkit-transition:.4s;
+		background-color:$base-color;		
+	}
+}
+
+.switch input:checked + .slider {
+  background-color: #242334;
+  &::before {
+	background-color:$purple-dark-color;
+  }
+}
+
+.switch input:checked + .slider:before {
+    content: '';
+    transform: translateX(30px);
+}
+.switch input:checked + .slider:after {
+    content: ""; 
+	left: 11px;
+}
+
+.slider.round {
+    @include border-radius (34px);
+    &::before {        
+        @include border-radius (50%);
+    }
+    &::after {        
+        content: ""; 
+        position: $absolute;
+        top: 5px;
+        left: 35px;
+    }
+}
+
+.accounts_div .form-group {
+    margin-bottom: 0px;
+    @media (max-width:820px) {
+        margin-bottom:30px;
+    }
+}
+
+.available_bonus {
+    margin:15px 0 20px;
+    h6 {
+        font-size: $f16+4;
+        span {
+            color: $grey-color2;
+            font-weight: $font-regular;
+            font-size: $f12+2;
+        }
+    }
+}
+
+.custom-switch {
+    padding-left:4.25rem;
+    min-height: 2.5rem;
+    .custom-control-label {padding-top: 10px;}
+}
+.custom-control-label::before {
+    height: 2rem;
+    width: 3.50rem;
+    border-radius: 1.5rem;    
+    left: -4.25rem;
+    box-shadow: none!important;
+}
+.custom-switch .custom-control-label::after{
+    height: calc(2rem - 4px);
+    width: calc(2rem - 4px);
+    @include border-radius (3rem);
+    left: calc(-4.25rem + 2px);
+}
+
+.custom-control-input:checked~.custom-control-label::before {    
+    border-color: $base-color;
+    background-color: $base-color;
+}
+.custom-switch .custom-control-input:checked~.custom-control-label::after {
+    transform: translateX(1.44rem);
+    -webkit-transform: translateX(1.44rem);
+}
+.balanceMargin{
+    margin-bottom: 38px;
+}
+.marginBottom{
+    margin-bottom: 10px;
+}

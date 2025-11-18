@@ -1,0 +1,23 @@
+@import '../../assets/css/base.scss';
+
+.error_page {
+    max-width: 500px;
+    margin:0 auto;
+    padding: 40px;
+    h2 {
+        color:$secondary-color;
+        font-size: $f52;
+        text-shadow: 0 0 10px rgba(0,0,0,.6);
+    }
+    p {
+        color:$white-color;
+        font-size: $f16;
+        font-weight: $font-bold;
+        a {
+            color:$secondary-color;
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}

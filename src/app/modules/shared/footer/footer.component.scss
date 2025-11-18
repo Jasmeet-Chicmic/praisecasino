@@ -1,0 +1,42 @@
+@import '../../../../assets/css/base.scss';
+
+.footer {
+	padding:15px 0;
+	@media (max-width: 767px){ 
+		padding-top:20px;
+	}
+	.f-logo {
+		margin:0 0 30px; 
+		a {
+			padding:7px 20px;
+			@media (max-width:575px){
+				padding:7px 10px;
+			}
+		}
+	}
+	.f-logos {
+		padding-bottom: 10px;
+		a {
+			padding:0 15px;
+		}
+	}
+	.f-menu  {
+		li {
+			display:$inline-block;
+			@media (max-width:575px){
+				display:$block; 
+				text-align:center; 
+				border-bottom:1px solid rgba(255,255,255,.1); 
+			}
+			a { 
+				font-size: $f16; 
+				font-weight:$font-bold; 
+				color:$white-color; 
+				padding:9px 20px;
+				@media (max-width:767px){
+					display:$inline-block;
+				}
+			}
+		}
+    }	    	
+}

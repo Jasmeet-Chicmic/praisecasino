@@ -1,0 +1,73 @@
+@import '../../../../assets/css/base.scss';
+
+.show_div{display: $block;}
+.hide_div{display: $none;}
+a {cursor: pointer;}
+::ng-deep{
+    .modal-content{
+        background-color: $transparent!important;
+    }
+    input:disabled {
+        background-color: $white-color;
+    }
+}
+.fadeOutDiv {
+    animation:fade-out 5s both; 
+    -webkit-animation:fade-out 5s both;
+}
+  
+@keyframes fade-out{
+    0%{opacity:1}
+    100%{opacity:0}
+}
+@-webkit-keyframes fade-out{
+    0%{opacity:1}
+    100%{opacity:0}
+}
+.change-color {
+    color:$base-color;
+}
+
+.static_content {
+    overflow-y: auto;
+    height: calc(100% - 80px);    
+}
+
+/** Gender Css **/
+.select_gender {
+    label {
+        font-size: $f16+2;
+        font-weight: $font-semi-bold;
+    }
+    ul {
+        @include flexbox;
+        margin:0 -5px;
+        li { 
+            position: $relative;
+            width: 50%;
+            margin:5px;
+            text-align: center;
+            input {
+                position: $absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 100%;
+                @include opacity (0);
+                &:checked {
+                    + span {
+                        background: $base-color;
+                        color:$white-color;
+                    }
+                }
+            }
+            span {
+                @include border-radius (7px);
+                background:$grey-color8;
+                padding:13px 15px;
+                display: $block;
+                margin: 0;
+            }
+        }
+    }
+} 

@@ -1,0 +1,184 @@
+<header class="header d-flex align-items-center" id="header">
+    <!-- <form class="search_bar">
+        <input type="search" name="search" placeholder="Search games" class="form-control" />
+    </form> -->
+    <div class="d-flex align-items-center d-lg-none w-100">
+        <button class="header-toggle btn btn-transparent mr-3" (click)="toggle()">
+            <img src="assets/img/icons/hamburger_icon.svg" alt="" />
+        </button>
+        <div class="logo-mob">
+            <a routerLink="/"><img src="assets/img/logo_mobile.svg" width="36" alt="Praise Casino"
+                    class="img-fluid" /></a>
+        </div>
+
+        <!-- Mobile -->
+        <div class="d-flex hdr_mob_rht ml-auto">
+            <button (click)="login()" class="btn btn-md btn-outline" data-toggle="modal" *ngIf="!isLoginUser">
+                {{login_button | uppercase }}
+            </button>
+            <!-- <button (click)="openSignUp()" class="btn btn-md btn-primary text-uppercase mx-3" data-toggle="modal" -->
+            <button class="btn btn-md btn-primary text-uppercase ml-3" data-toggle="modal" *ngIf="!isLoginUser"
+                (click)="openSignUp()">{{signup_button}}</button>
+
+            <div *ngIf="isLoginUser" class="btn btn-sm btn-black d-flex align-items-center ds_select mr-3">
+                <div class="dropdown">
+                    <!-- <button type="button" class="btn-transparent" data-toggle="dropdown" (click)="login()"
+                        *ngIf="!isLoginUser">
+                        {{depositButton| uppercase}}
+                    </button> -->
+                    <button type="button" class="btn-transparent" data-toggle="dropdown" (click)="openDeposits()"
+                        *ngIf="isLoginUser && allCurrencies">
+                        {{((accountBalance || {}).amount_cents || empty) | convertCurrency:[currency,allCurrencies]}}
+                        {{(accountBalance || {}).currency}}
+                    </button>
+                    <!-- <i class="btn btn-sm btn-primary" (click)="login()" *ngIf="!isLoginUser"><img
+                            src="assets/img/icons/plus_icon.svg" alt="" /></i> -->
+                    <i class="btn btn-sm btn-primary ml-2" (click)="openDeposits()" *ngIf="isLoginUser"><img
+                            src="assets/img/icons/plus_icon.svg" alt="" /></i>
+                    <!-- <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item text-left" (click)="openDeposits()"><i class="mr-3"><img
+                                    src="assets/img/icons/deposit_icon.svg"
+                                    alt=""></i>{{'links_text.deposit' | translate}}</a>
+                        <a class="dropdown-item text-left" (click)="openDeposits()"><i class="mr-3"><img
+                                    src="assets/img/icons/withdraw_icon.svg"
+                                    alt=""></i>{{'title.withdrawal' | translate}}</a>
+                    </div> -->
+                </div>
+            </div>
+
+            <app-notification-centre *ngIf="isLoginUser" [type]="'mobile'"></app-notification-centre>
+
+            <div class="btn btn-sm btn-black d-flex align-items-center dropdown user_select" *ngIf="isLoginUser">
+                <button type="button" class="dropdown-toggle btn-transparent text-capitalize" data-toggle="dropdown">
+                    <i class="profile-pic"><img src="assets/img/icons/profile_icon.svg" alt="" /></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-right">
+                    <!-- <span>{{userName}}</span> -->
+                    <div class="drop_level">
+                        <div class="w-100">
+                            <i>{{currentLevel?.level}}</i>
+                            <span>{{'title.level' | translate}}</span>
+                        </div>
+                        <div class="score_point">
+
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="{{currentLevel.points}}"
+                                    aria-valuemin="{{currentLevel.minPoints}}"
+                                    aria-valuemax="{{currentLevel.maxPoints}}" [style.width.%]="currentLevel?.progress">
+                                </div>
+                            </div>
+                            <label>{{currentLevel?.points}} / {{currentLevel?.maxPoints}}</label>
+                        </div>
+                    </div>
+                    <a class="dropdown-item" (click)="myProfile()">{{'links_text.my_profile' | translate }}</a>
+                    <a class="dropdown-item" (click)="myWallet()"> Wallet </a>
+
+                    <a class="dropdown-item" (click)="openBonuses()" translate>links_text.bonuses</a>
+                    <a class="dropdown-item logout_txt" routerLlink="."
+                        (click)="logout()">{{'links_text.logout' | translate}}</a>
+                </div>
+            </div>
+            <!-- <button *ngIf="!isLoginUser" class="header-toggle btn btn-transparent" (click)="toggle()">
+                <img src="assets/img/icons/hamburger_icon.svg" alt="" />
+            </button> -->
+        </div>
+    </div>
+
+    <div class="d-lg-flex ml-auto align-items-center hd_bar">
+        <!-- <div class="btn btn-black ml-lg-3 d-flex align-items-center eng_select">
+            <app-dropdown [show]="isSelectFlag" [btnSrc]="'assets/img/eng-flag.png'" [items]="flagItems" (onClick)="onFlagSelect($event)"></app-dropdown>
+        </div> -->
+        <div class="btn btn-black mr-lg-3 d-flex align-items-center eng_select">
+            <div class="dropdown">
+                <button type="button" class="dropdown-toggle btn-transparent" data-toggle="dropdown">
+                    <i><img src="{{selectedFlag.src}}" alt="" /></i>
+                </button>
+                <div class="dropdown-menu scroll">
+                    <a class="dropdown-item" href="javascript:void(0)" (click)="switchLang(flag)"
+                        *ngFor="let flag of flagItems"><i class="mr-1"><img src="{{flag.src}}" alt="" /></i>
+                        {{flag.value}}</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="btn btn-black ml-3 d-flex align-items-center noti_select">
+            <app-dropdown [show]="isSelectNotification" [btnSrc]="'assets/img/icons/bell_icon.svg'" [items]="notificationItems" (onClick)="onSelectNotification($event)"></app-dropdown>
+        </div> -->
+        <!-- <div class="btn btn-black ml-3 d-flex align-items-center noti_select">
+            <div class="dropdown">
+                <button type="button" class="dropdown-toggle btn-transparent" data-toggle="dropdown">
+                    <i><img src="assets/img/icons/bell_icon.svg" alt="" /></i>
+                </button>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" routerLlink=".">Lorem Ipsum</a>
+                    <a class="dropdown-item" routerLlink=".">Lorem Ipsum</a>
+                    <a class="dropdown-item" routerLlink=".">Lorem Ipsum</a>
+                </div>
+            </div>
+        </div> -->
+        <app-notification-centre *ngIf="isLoginUser" [type]="'desktop'"></app-notification-centre>
+
+        <!-- Desktop -->
+        <div class="btn btn-sm btn-black d-flex align-items-center ds_select">
+            <div class="dropdown">
+                <button type="button" class="dropdown-toggle btn-transparent" data-toggle="dropdown" (click)="login()"
+                    *ngIf="!isLoginUser">
+                    {{depositButton| uppercase}}
+                </button>
+                <button type="button" class="dropdown-toggle btn-transparent" data-toggle="dropdown" *ngIf="isLoginUser"
+                    (click)="openDeposits()">
+                    {{((accountBalance || {}).amount_cents || empty) | convertCurrency:[currency,allCurrencies]}}
+                    {{currency}}
+                </button>
+                <i class="btn btn-sm btn-primary ml-2" *ngIf="!isLoginUser"><img src="assets/img/icons/plus_icon.svg"
+                        (click)="login()" alt=""></i>
+                <i class="btn btn-sm btn-primary ml-2" *ngIf="isLoginUser"><img src="assets/img/icons/plus_icon.svg"
+                        (click)="openDeposits()" alt="" /></i>
+                <!-- <div class="dropdown-menu dropdown-menu-right">
+                    <a class="dropdown-item text-left" (click)="openDeposits()"><i class="mr-3"><img
+                                src="assets/img/icons/deposit_icon.svg"
+                                alt=""></i>{{'links_text.deposit' | translate}}</a>
+                    <a class="dropdown-item text-left" (click)="openDeposits()"><i class="mr-3"><img
+                                src="assets/img/icons/withdraw_icon.svg"
+                                alt=""></i>{{'title.withdrawal' | translate}}</a>
+                </div> -->
+            </div>
+        </div>
+        <div class="d-flex align-items-center ml-3 level_score">
+            <div class="score_points">
+                <div class="lev_level active">
+                    {{currentLevel.level}}
+                    <span class="level_text">{{'title.level' | translate}}</span>
+                </div>
+            </div>
+            <div class="score_point">
+                <label>{{currentLevel.points}} / {{currentLevel.maxPoints}}</label>
+                <div class="progress">
+                    <div class="progress-bar" role="progressbar" aria-valuenow="{{currentLevel.points}}"
+                        aria-valuemin="{{currentLevel.minPoints}}" aria-valuemax="{{currentLevel.maxPoints}}"
+                        [style.width.%]="currentLevel.progress">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- <div class="btn btn-sm btn-black d-flex align-items-center ml-3 ds_select">
+            <app-dropdown [show]="isSelectProfile" [btnText]="'Martin Shein'" [items]="profileItems" [iconClass]="'rounded ml-2 profile-pic'" [src]="'assets/img/user_pic.png'" (onClick)="onSelectProfile($event)"></app-dropdown>
+        </div> -->
+        <div class="btn btn-sm btn-black d-flex align-items-center ml-3 user_select" *ngIf="isLoginUser">
+            <div class="dropdown">
+                <button type="button" class="dropdown-toggle btn-transparent text-capitalize" data-toggle="dropdown">
+                    <span>{{userName}}</span>
+                    <i class="rounded ml-2 profile-pic"><img src="assets/img/icons/profile_icon.svg" alt="" /></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-right">
+                    <a class="dropdown-item" (click)="myProfile()">{{'links_text.my_profile' | translate }}</a>
+                    <a class="dropdown-item" (click)="myWallet()"> Wallet </a>
+                    <a class="dropdown-item" (click)="openBonuses()" translate>links_text.bonuses</a>
+                    <a class="dropdown-item" routerLlink="." (click)="logout()">{{'links_text.logout' | translate}}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

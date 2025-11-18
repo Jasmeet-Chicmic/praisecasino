@@ -1,0 +1,25 @@
+@import '../../../assets/css/base.scss';
+
+.d_fav_game {
+    padding: 70px 0 0;
+    @media (max-width:767px) {
+        padding:10px 0 0;
+    }
+    h2 {
+        font-weight: $font-bolder;
+        color: $base-color;
+        font-size: $f40+6;
+        margin:0 0 50px;
+        @media (min-width:1800px) {
+            font-size: $f52+3;
+            margin-bottom: 80px;
+        }
+        @media (max-width:991px) {
+            font-size: $f40+2;
+        }
+        @media (max-width:767px) {
+            font-size: $f30+6;
+            margin:0 0 30px;
+        }
+    }
+}

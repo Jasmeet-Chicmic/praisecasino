@@ -1,0 +1,18 @@
+<div class="banner_sec promotion_banner">
+    <div class="wrapper">
+        <div class="hero_sec">
+            <div *ngIf="(isPNPAllowed && isLoginUser) || !isPNPAllowed" class="banner_info text-center" class="banner_info text-center">
+                <h6>{{params?.title}}</h6>
+                <h1><img [src]="params.img" class="img-fluid" /></h1>
+                <h3>{{params?.pool}}</h3>
+                <button (click)="getItNow()"
+                    class="btn btn-lg btn-primary text-uppercase">{{'links_text.get_it_now' | translate }}</button>
+                <a [routerLink]="['/bonus-terms-conditions']" translate>links_text.bonus_t&c</a>
+            </div>
+            <ng-container *ngIf="isPNPAllowed && !isLoginUser">
+                <app-pay-n-play [type]="'signup'" [content]="content"></app-pay-n-play>
+            </ng-container>
+        </div>
+    </div>
+    <div class="char_pic"><img [src]="params.imgBg" class="img-fluid" /></div>
+</div>

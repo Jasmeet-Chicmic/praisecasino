@@ -1,0 +1,17 @@
+.inner_bg {background: url(/assets/img/casino_bg.jpg)no-repeat; }
+.page_title {
+    min-height:180px; 
+    display: flex; 
+    align-items: center;
+    @media (min-width:1680px){
+        min-height:230px; 
+    }
+    @media (max-width:1200px){
+        min-height: initial;
+        padding-top:40px;
+        padding-bottom:40px;        
+    }
+    h2 {
+        margin:0;
+    }
+}

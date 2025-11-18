@@ -1,0 +1,39 @@
+@import '../../../assets/css/base.scss';
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.play_pay_banner {
+    @media(max-width: 1279px){
+        padding-top: 90px;
+        padding-bottom: 60px;
+    }
+    @media(max-width: 767px){
+        padding-bottom: 60px;
+    }
+    .char_pic {
+        @media (min-width:1101px) and (max-width:1320px){
+            width: 65%;
+        }
+        @media (min-width:768px )and (max-width:1100px){
+            width: 75%;
+        }
+        @media(max-width: 767px){
+            padding-bottom: 30px;
+        }
+    }
+}
+.home_games {
+    @media (max-width:1200px){
+        padding: 0;
+    }
+}

@@ -1,0 +1,139 @@
+@import '../../../../assets/css/base.scss';
+::ng-deep{
+    .modal-content{
+        background-color: transparent!important;
+    }
+}
+
+.wallat_popup {
+    * {
+        color:$white-color
+    }
+    .histroy_cal {
+        .btn-cancel.null {background: $black-color15; box-shadow: 0 0 10px rgba(0,0,0,.7);}
+    }
+    .form_rht_sidebar {
+        background-color: $black-color1;
+        background-image: url(../../../../assets/img/icons/wallet_icons/wallet_bg.png);
+        background-repeat: no-repeat;
+        background-size:100% 100%;
+        .form_header {
+            background: $transparent;
+            h5 {
+                color:$base-color;
+            }
+            .close {
+                background: $white-color;
+                @include opacity (1);
+            }
+        }
+    }
+}
+
+.balance_list {
+    margin:16px 0 ;
+    padding: 0;
+    li {
+        font-weight:$font-regular;
+        color: $grey-color2;
+        font-size: $f12+2;
+        padding:5px 0;
+        strong { 
+            color:$white-color;
+        }
+    }
+}
+.b_block {
+    box-shadow: 0px 62px 65px rgba(0, 0, 0, 0.22);
+    @include border-radius (20px);
+    border:1px solid $base-color;
+    background: $black-color7;
+    height:calc(100% - 30px);
+    margin-bottom: 30px;
+    padding:25px 20px;
+    position: $relative;
+}
+
+.radio_select {
+    position: $absolute;
+    right:20px;
+    top:20px;
+    input[type=radio]{        
+        position: $absolute;
+        visibility: hidden;
+    }    
+    label{
+        border: 1px solid $base-color;
+        @include border-radius (100%);
+        display: $block;
+        height: 25px;
+        width: 25px;
+        transition: border .25s linear;
+        -webkit-transition: border .25s linear;        
+        &::before {
+            content: '';
+            display: $block;
+            position: $absolute;
+            @include border-radius (100%);
+            height: 15px;
+            width: 15px;
+            top: 5px;
+            left:5px;
+            margin: auto;
+            background: $transparent;
+            transition: background 0.25s linear;
+            -webkit-transition: background 0.25s linear;
+        }
+    }
+    input[type=radio]:checked + label {
+        border:1px solid $base-color;        
+        background: $black-color;
+    }
+    input[type=radio]:checked + label::before{
+        background: $base-color;
+    }
+}
+
+.my_balance {    
+    .b_title {
+        font-size: $f16;
+        color:$base-color;                
+    }
+    .btn {
+        font-size: $f12+2;
+        font-weight: $font-regular;
+    }
+}
+.total_balance {
+    label {font-weight:$font-regular; font-size:$f20; color:$grey-color2; margin:0;}
+    h6 {
+        font-size:$f30+6; color:$white-color;
+        span{
+            font-weight:$font-regular;
+        }
+    }
+}
+.add_new_curency {
+    @include flexbox;
+    @include justify-content (center);
+    @include align-items (center);
+    color:$white-color;
+    min-height: 290px;
+    cursor: pointer;
+    border:0;
+    .add_new {
+        text-align: center;
+        i {
+            img {
+                max-width:44px;
+            }
+        }
+        span {
+            display: $block;
+            margin-top: 10px;     
+            font-size: $f16+2;
+            color:$white-color;
+            font-weight: $font-bold;
+        }
+    }
+}

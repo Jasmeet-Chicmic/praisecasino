@@ -1,0 +1,744 @@
+{
+	"devise": {
+		"failure": {
+			"not_allowed_ip": "Your IP is not allowed for this user.",
+			"user": {
+				"not_found_in_database": "Invalid {{authentication_keys}} or password.",
+				"has_duplicates": "Sorry, your account has duplicates, that is not allowed by our terms and conditions. If you have any questions please contact our Support Team.",
+				"limit_restrict_access": "You have set a Self Exclusion Limit If you have any questions please contact our Support Team."
+			},
+			"admin_user": {
+				"invalid": "Invalid {{authentication_keys}}, one-time-use code, or password.",
+				"not_found_in_database": "Invalid {{authentication_keys}}, one-time-use code, or password."
+			},
+			"disabled": "Your account is disabled."
+		},
+		"omniauth": {
+			"providers": {
+				"twitter": "Twitter",
+				"facebook": "Facebook",
+				"google_oauth2": "Google",
+				"odnoklassniki": "Odnoklassniki",
+				"vkontakte": "Vk",
+				"mailru": "Mail.ru",
+				"yandex": "Yandex"
+			}
+		}
+	},
+	"activerecord": {
+		"errors": {
+			"models": {
+				"application": {
+					"attributes": {
+						"redirect_uri": {
+							"fragment_present": "cannot contain a fragment.",
+							"has_query_parameter": "cannot contain a query parameter.",
+							"invalid_uri": "must be a valid URI.",
+							"relative_uri": "must be an absolute URI."
+						}
+					}
+				},
+				"filter": {
+					"attributes": {
+						"conditions": {
+							"invalid_conditions": "Invalid Conditions"
+						}
+					}
+				},
+				"affiliate_connection": {
+					"attributes": {
+						"user_id": {
+							"too_old": "Was created too much time ago",
+							"has_affiliate_profiles": "Has affiliate profiles"
+						}
+					}
+				},
+				"user": {
+					"attributes": {
+						"password": {
+							"wrong_password": "invalid email address or password"
+						}
+					}
+				},
+				"user_limits/base": {
+					"attributes": {
+						"base": {
+							"zero_limit_relevant_value": "You cannot set limits to zero. You can use 'Cooling off' period."
+						}
+					}
+				},
+				"user_limits/access/cooling_off": {
+					"attributes": {
+						"base": {
+							"can_not_change_limit_expires_less_than_7_days": "You can not update limit which expires less than in a weekend after update. You can disable your current active limit, it will take 7 days to process."
+						}
+					}
+				},
+				"profile": {
+					"attributes": {
+						"age": {
+							"greater_than_or_equal_to": "verification {{count}}+"
+						}
+					}
+				},
+				"document": {
+					"attributes": {
+						"attachment_content_type": {
+							"invalid": "should be image or pdf"
+						},
+						"attachment": {
+							"spoofed_media_type": "should be image or pdf"
+						}
+					}
+				},
+				"payment": {
+					"not_enough_money": "Not enough money",
+					"not_enough_unlocked_money": "Some or all of your funds are locked due to an active bonus. Please meet your bonus wagering requirement to be able to cash out.",
+					"unresolved_cashout_request_presents": "Your previous cashout request has not yet been processed. We will do it as fast as we can. Before requesting another cashout, please wait for your previous request to be processed.",
+					"pending_deposit_presents": "We are still waiting for confirmation of your last deposit",
+					"commission_is_greater_that_amount": "Commission is greater than amount",
+					"cashout_only_to_main_address": "You have set {{address}} as main bitcoin address and you can cashout only to that address.",
+					"not_used_account": "Account you are going to cashout was not used before.",
+					"debt_to_another_payment_system": "You used different payment methods while depositing. {{system_name}} has the priority for the withdrawal over the method you requested your cashout through now. For more information please contact our support.",
+					"debt_to_another_payment_system_account": "Your have an unpaid debt to different account ({{account}})",
+					"more_debts_exist": "There are debts to another payment systems and accounts. You should pay all debts before cashing out winnings. Debt to current payment system is {{debt_amount}}."
+				},
+				"commission_connection": {
+					"not_overlap": "Must not overlap with other connections with same commission level",
+					"future_from_time": "must be in future",
+					"greater_than_from_time": "must be greater than from time",
+					"strategies_equivalence": "must have same payment scheme as affiliate profile",
+					"greater_than_now": "must greater than now"
+				},
+				"commission": {
+					"wrong_strategy_settings": "You have errors in payment scheme settings"
+				},
+				"bonus_issue": {
+					"not_enough_to_lock": "is greater than user balance"
+				},
+				"external_bet": {
+					"rollback_expired": "Rollback can not be accepted if 24 hours passed after result enrollment"
+				},
+				"notification/subscription": {
+					"invalid_types": "You can subscribe only to a notification"
+				},
+				"lottery_selection": {
+					"attributes": {
+						"lottery_id": {
+							"not_in_progress": "No active lotteries"
+						}
+					}
+				}
+			}
+		}
+	},
+	"http": {
+		"unknown_error": {
+			"title": "Unexpected Error Occured"
+		},
+		"not_found": {
+			"title": "Page Not Found",
+			"oops": "Oops,",
+			"cannot_be_found": "The page you are looking for cannot be found.",
+			"description": "It may have been removed, had its name changed, or is temporarily unavailable. Casino Team is really sorry we couldn't provide you with what you were searching for, but we promise to try our best to help you.",
+			"link_to_root": "Here is a link to our start page:"
+		}
+	},
+	"locales": {
+		"af": "Afrikaans",
+		"bg": "Bulgarian",
+		"de": "German",
+		"el": "Greek",
+		"en": "English",
+		"en-AU": "English - Australia",
+		"en-CA": "English - Canada",
+		"es": "Spanish",
+		"et": "Estonian",
+		"fi": "Finnish",
+		"fr": "French",
+		"id": "Indonesian",
+		"it": "Italian",
+		"ja": "Japanese",
+		"ko": "Korean",
+		"nl": "Dutch",
+		"nn": "Norwegian Nynorsk",
+		"pl": "Polish",
+		"pt": "Portuguese",
+		"ru": "Russian",
+		"sv": "Swedish",
+		"th": "Thai",
+		"tr": "Turkish",
+		"vi": "Vietnamese",
+		"zh-CN": "Chinese"
+	},
+	"date": {
+		"day": "Day",
+		"week": "Week",
+		"month": "Month",
+		"year": "Year",
+		"dd": "DD",
+		"mm": "MM",
+		"yy": "YY",
+		"yyyy": "YYYY",
+		"days": "Days",
+		"weeks": "Weeks",
+		"months": "Months",
+		"indefinite": "Indefinite",
+		"minutes": "Minutes",
+		"hours": "hours",
+		"seconds": "seconds",
+		"daily": "daily",
+		"monthly": "monthly",
+		"weekly": "weekly"
+	},
+	"frontend": {
+		"placeholders": {
+			"email": "Enter your email",
+			"password": "Enter your password",
+			"password_confirmation": "Confirm your password",
+			"current_password": "Enter your current password",
+			"authentication_code": "Enter your authentication code",
+			"select_value": "Select Value"
+		},
+		"age_acceptance": "Please confirm that you are over {{age}} years old",
+		"choose_game": "Choose a game",
+		"games_played": "Games Played",
+		"or": "or",
+		"and": "and",
+		"please_or": "Please {{first}} or {{second}}",
+		"mbtc_total_winnings": "mBTC Total Winnings",
+		"playing": {
+			"playing_fun": "Playing for {{currency}}",
+			"playing_real": "Playing with {{currency}}",
+			"play_fun": "Play for {{currency}}",
+			"play_real": "Play with {{currency}}"
+		}
+	},
+	"formtastic": "",
+	"forms": {
+		"error": {
+			"confirm_age_18": "Please confirm your age must be atleast 18 to proceed.",
+			"email_required": "Email is required",
+			"email_invalid": "Email must be a valid email address",
+			"format_dmy": "Format: DD/MM/YY",
+			"otp_required": "OTP is Required",
+			"pw_required": "Password is Required",
+			"reconfirm_date_value": "Please reconfirm the value you entered.",
+			"unknown_error": "Unknown error!",
+			"network_error": "Network error!, Please check your internet connection.",
+			"email": {
+				"required": "Email is required",
+				"pattern": "Please enter a valid email address.",
+				"maxlength": "Email length should be of maximum 64 characters"
+			},
+			"current_password": {
+				"required": "Password is required",
+				"minlength": "`Password must be atleast ${DEFAULT_VALUES.PASSWORD_MIN_LENGTH} characters long.`"
+			},
+			"password": {
+				"required": "Password is required",
+				"minlength": "`Password must be atleast ${DEFAULT_VALUES.PASSWORD_MIN_LENGTH} characters long.`"
+			},
+			"password_confirmation": {
+				"required": "password confirmation is required",
+				"mustMatch": "Confirm password not matched your above password."
+			},
+			"mobile_phone": {
+				"required": "Phone number is required"
+			},
+			"address": {
+				"required": "Street address is required"
+			},
+			"postal_code": {
+				"required": "Postal code is required"
+			},
+			"city": {
+				"required": "City is required"
+			},
+			"amount": {
+				"required": "Amount is required"
+			},
+			"currency": {
+				"required": "Currency is required"
+			}
+		},
+		"label": {
+			"activation_code": "Activation code",
+			"city": "City",
+			"confirm_password": "Confirm Password",
+			"current_password": "Current Password",
+			"dd": "DD",
+			"deposit": "Deposit",
+			"email": "Email",
+			"enter_postcode": "Enter postcode",
+			"full_name": "Full Name",
+			"house_number": "House number",
+			"mm": "MM",
+			"mob_no": "Mobile Number",
+			"new_password": "New password",
+			"password": "Password",
+			"phone_number": "Phone number",
+			"select_payment_method": "Select Payment Method",
+			"street": "Street",
+			"street_name": "Street name",
+			"your_amount_in": "Your amount in",
+			"your_amount": "Your Amount",
+			"yy": "YY",
+			"zip_code": "Zip code",
+			"error": "Error:",
+			"error_code": "Error Code:",
+			"file_name": "File Name",
+			"description": "Description",
+			"status": "Status",
+			"action": "Action",
+			"attachment": "Attachment",
+			"example": "Example",
+			"current_limit": "Current Limit:",
+			"select_currency": "Select Currency",
+			"select_country": "Select Country",
+			"special_characters": "1+ special character (-+%@/'!#$^?:,(){}[]~_.*)"
+		},
+		"messages": {
+			"request_accepted": "Your request has been been recieved and requires approval. <br/> We will process it as fast as possible",
+			"password_required": "Password is required",
+			"reset_password": "Your password is changed successfully. You can now access your account by Login.",
+			"pass_regex": "Password should contains 8+ characters, 1+ letter, 1+ number, 1+ special character (-+%@/'!#$^?:,(){ }[]~_.*)",
+			"mismatch_confirm_password": "Password and confirm password does not matched",
+			"amount_less_than_required": "Your amount is less than minimum accepted value for this method",
+			"amount_exeeding_limit": "Your amount exceeds the maximum accepted value for this method"
+		},
+		"placeholder": {
+			"enter_your_email": "Enter your Email",
+			"set_password": "Set Password",
+			"enter_password": "Enter password",
+			"select_currency": "Select Currency",
+			"enter_mobile_number": "Enter mobile number",
+			"enter_name": "Enter Name",
+			"enter_postcode": "Enter postcode",
+			"select_country": "Select Country",
+			"enter_city": "Enter city",
+			"enter_street_name": "Enter street name",
+			"enter_house_number": "Enter house number",
+			"new_password": "New Password",
+			"current_password": "Current Password",
+			"confirm_password": "Confirm Password"
+		},
+		"notes": {
+			"transaction_window_info": "The transaction will continue in a new window. If it does not open automatically please click the link below."
+		}
+	},
+	"links_text": {
+		"about_us": "About us",
+		"all_games": "All Games",
+		"all": "All",
+		"back": "Back",
+		"bonuses": "Bonuses",
+		"bonus_t&c": "Bonus Terms and Conditions",
+		"cancel": "Cancel",
+		"casino": "Casino",
+		"change_deposite_limits": "Change your deposit limits",
+		"change_password": "Change Password",
+		"claim_now": "Claim Now",
+		"close": "Close",
+		"complaints": "Complaints",
+		"contact_support_team": "contact our support team",
+		"continue": "Continue",
+		"continue_paly": "Continue Play",
+		"deposit": "Deposit",
+		"deposit_limits": "Deposit Limits",
+		"deposit_money": "Deposit Money",
+		"choose_deposit_amount": "Choose the amount you wish to deposit",
+		"documents": "Documents",
+		"dont_remember": "Don't remember?",
+		"edit": "Edit",
+		"enjoy_your_bonus": "Enjoy Your bonus",
+		"email_verification": "Email Verification",
+		"enter_with_email": "Enter with email",
+		"forgot_password": "Did you forget your password?",
+		"game_rules": "Game Rules",
+		"get_free_spins": "Get Free spins",
+		"get_code": "Get code",
+		"get_it_now": "Get it Now",
+		"history": "History",
+		"home": "Home",
+		"how_it_works": "How It works",
+		"inventory": "Inventory",
+		"jackpots": "Jackpots",
+		"jackpot_games": "Jackpot Games",
+		"learn_more": "Learn more",
+		"live_casino": "Live Casino",
+		"megaways": "Megaways",
+		"epic_wins_over_*10.000": "Epic wins over x10.000",
+		"classic_friut_machines": "Classic fruit machines",
+		"win_both_ways": "Win both ways",
+		"cluster_plays": " Cluster Plays",
+		"login": "Login",
+		"login_now": "Login Now",
+		"log_in": "Log in",
+		"logout": "Logout",
+		"loss_limits": "loss Limits",
+		"loyalty_program": "Loyalty Program",
+		"my_profile": "My Profile",
+		"more_info": "More info",
+		"new_games": "New Games",
+		"new": "New",
+		"no": "No",
+		"offers": "Offers",
+		"or_skip": "or Skip",
+		"payment": "Payment",
+		"payment_method": "Payment Method",
+		"payment_methods": "Payment Methods",
+		"play": "Play",
+		"play_for_fun": "Play for fun",
+		"play_now": "Play now",
+		"popular_games": "Popular Games",
+		"press_enter": "Press enter",
+		"privacy_policy": "Privacy Policy",
+		"cookie_policy": "Cookies policy",
+		"promotions": "Promotions",
+		"promotion_t&c": "Promotion T&C",
+		"read_more": "Read more",
+		"reality_check": "Reality Check",
+		"receipts": "Receipts",
+		"register": "Register",
+		"register_here": "Register here",
+		"register_manually": "register manually",
+		"registration_procedure": "Registration Procedure",
+		"resend": "Resend",
+		"responsible_gaming": "Responsible Gaming",
+		"save": "Save",
+		"save_document": "save_document",
+		"see_all": "See all",
+		"select_payment_method": "Select Payment Method",
+		"self_exclusion": "Self-exclusion",
+		"send_email": "Send Email",
+		"send_new_code": "Send a new code",
+		"show_more": "Show more",
+		"sign_in": "Sign In",
+		"sign_out": "Sign Out",
+		"sign_up": "Sign Up",
+		"sign_up_now": "Sign up now",
+		"start_playing": "Start Playing",
+		"submit": "Submit",
+		"support_chat": "Live Support",
+		"submit_document": "Submit Document",
+		"terms": "terms.",
+		"terms_and_conditions": "Terms and Conditions",
+		"time_out": "Time Out",
+		"tournaments": "Tournaments",
+		"undo": "Undo",
+		"unlock_account": "Unlock account",
+		"wagering_limits": "Wagering Limits",
+		"welcome_offer": "Welcome Offer",
+		"withdraw": "Withdraw",
+		"yes": "Yes",
+		"cool_off": "Cool Off",
+		"transactions": "Transactions",
+		"withdrawal": "Withdrawal",
+		"balance": "Balance"
+	},
+	"page_titles": {
+		"how_it_works": "How it Works",
+		"loyalty_program": "Loyalty Program",
+		"payment_methods": "Payment Methods",
+		"casino": "Casino",
+		"jackpots": "Jackpots",
+		"megaways": "Megaways",
+		"win_both_ways": "Win Both Ways",
+		"cluster_plays": "Cluster Plays",
+		"classic_fruit_machines": "Classic Fruit Machines",
+		"epic_wins_over*10.000": "EPIC WINS OVER X10,000",
+		"live_casino": "Live Casino",
+		"popular_games": "Popular Games",
+		"new_games": "New Games",
+		"new": "New",
+		"our_games": "OUR GAMES"
+	},
+	"notifications_text": {
+		"bonus_added": "{{title}} added to your account. Go and grab it.",
+		"payment": "`{{action}} of {{amount}} {{currency}} through {{payment_system}} payment method is",
+		"completed": "completed successfully",
+		"pending": "pending",
+		"rejected": "rejected",
+		"tournament": "{{nickname}} you are at {{award_place}} with points {{points}} and games taken: {{games_taken}}. Click for more info",
+		"level": "You are now at level {{level}} with points {{points}}",
+		"winners": "{{nickname}} have won {{win}} {{currency}} with bet of {{bet}} {{currency}} in {{game_title}}",
+		"bonus_expired": "{{title}} has been {{stage}}",
+		"bonus_issued_and_activatable": "{{title}} has been issued and activatable upto {{activatable_until}}",
+		"bonus_issued": "{{title}} has been issued ",
+		"bonus_activated_and_valid": "{{title}} has been activated and valid upto {{valid_until}}",
+		"bonus_activated": "{{title}} has been activated",
+		"wager_done": "You have been completed your wager for {{title}}",
+		"freespins_expired": "{{title}} has been {{stage}}",
+		"freespins_issued_and_activatable": "{{title}} has been issued and activatable upto {{activatable_until}}",
+		"freespins_issued": "{{title}} has been issued ",
+		"freespins_activated_and_valid": "{{title}} has been activated and valid upto {{valid_until}}",
+		"freespins_activated": "{{title}} has been activated and you have {{freespins_total}}  Freespins",
+		"freespins_left": "You have {{remaining_spins}} Freespins left",
+		"game_forbidden_with_bonus": "{{game_title}} has been blocked for bonus money",
+		"bonus_bet_limit_exceeded": "Your bonus bet limit has been exceeded for {{title}} with amount {{amount}} having limit of {{limit}}",
+		"bet_limit_exceeded": "Your bet limit has been exceeded for {{title}} with amount {{amount}} having limit of {{limit}}",
+		"session_limit_exceeded": "Your session limit has been exceeded for {{game_title}}",
+		"reality_check": "Reality check triggered"
+	},
+	"response": {
+		"pw_successfully_changed": "Password Successfully Changed",
+		"account_pw_changed_successfully": "Your account password has been changed successfully."
+	},
+	"text": {
+		"25%_cashback_every_thursday": "+ 25% cashback every Thursday",
+		"15%_cashback_every_week": "and 15% cashback every week",
+		"100%_off_and_15%_cashback_every_week": "100% up to 400‎€ + 15% cashback every week",
+		"1000€_and_300_freespins_for_free_and_25%_cashback_every_thursday": "1000€ and 300 free spins for free + 25% cashback every thursday",
+		"2000_plus_casino_games": "2000+ casino games from inductru-leading providers.",
+		"more_than": "More than",
+		"games_from_best_providers": "games from best providers ",
+		"are_you_sure_contact_number_is_correct": "Are you sure your phone number is entered correctly?",
+		"yes_i_am_sure": "Yes, it is correct",
+		"no_i_want_to_edit": "No, I want to edit it",
+		"account_confirmed": "Your account has been confirmed successfully.",
+		"account_not_locked_click_link_to_login": "Your account is not locked. Please click on the below button to login your account.",
+		"account_unlocked": "Your account has been unlocked successfully.",
+		"account_locked_due_to_multiple_unsuccessful_login_attempts": "Your account has been locked due to multiple unsuccessful login attempts.",
+		"allow_contacts_via_email": "I allow contacts via email",
+		"allow_contacts_via_sms": "I allow contacts via sms",
+		"agree_conditions": "In order to become a customer, I agree to the following",
+		"i_am_18_years_old": "I am at least 18 years old.",
+		"almost_done": "Almost done!",
+		"by_submitting_you_will_agree_on_express_registration": "By submitting your email you will agree on express registration and the following data processing",
+		"check_email": "Check your email!",
+		"click_btn_to_confirm_account": "Your account is not confirmed yet. Please click the button below to confirm your account.",
+		"click_btn_to_unlock_account": "Please click the button below to unlock your account",
+		"click_email_link_to_confirm_account": "We have sent an email to confirm your account. Please click on the link sent on the email to confirm your account.",
+		"click_email_link_to_unlock_account": "We have sent an email to unlock your account. Please click on the link sent on the email to unlock your account.",
+		"confirmation_token_expired": "Your confirmation token has been expired or invalid.",
+		"contact_support_team": "Please contact our Support Team.",
+		"contact_us_we_help_you": "contact us we will help you",
+		"currency": "currency",
+		"current_tournament": "Current tournament",
+		"characters": "characters",
+		"letters": "letters",
+		"numbers": "numbers",
+		"days": "days",
+		"deposit_limit_note": "Control how much you're able to deposit over a specific period of time. You won't be able to exceed your limit until the established time has passed or the limit has been reset or revoked. Our deposit limit is a net limit which counts in withdrawals made from your accounts during the time period. When you set or decrease the limit, it gets activated immediately, but if you wish to increase or revoke it, the process will take 24 hours. Daily means 00:00-23:59, Weekly means Monday-Sunday, and Monthly equals the time period starting with the 1st and ending with the last day of the month.",
+		"easy_questions": "A couple of easy questions",
+		"end_in": "Ends in",
+		"enjoy_bonus_and_play": "ENJOY YOUR BONUS AND START PLAYING!",
+		"email_link_to_unlock_account": "We will send you a confirmation email to unlock your account",
+		"enter_detail": "Enter your details",
+		"enter_email_to_get_reset_pw_instructions": "Forgetful? Enter your email and we will send instructions.",
+		"free": "Free",
+		"full_name_same_as_your_official_documents": "Your full legal name as it appears in your official documents",
+		"generating_code": "Generating code...",
+		"generous_promoyions_loyalty_programs": "Generous promoyions. Great loyalty programs.",
+		"in_currency": "In Currency",
+		"just_click_login_btn_and": "Just click Login button and",
+		"login_and_collect_first_deposit_bonus": "Login and Collect Your First Deposit Bonus!",
+		"loss_limit_note": "Set a limit to how much you can lose for a specific period of time. This limit counts your real money bets against your real money settlements while playing casino games. You won’t be able to lose over the selected amount. Winnings are not taken into consideration to measure loses. When you set or decrease the limit, it gets activated immediately, but if you wish increase or revoke it, the process will take 24 hours.",
+		"more_payment_methods": "More payment methods",
+		"new_quick_login": "Our new quick login takes less than a second",
+		"new_quick_signup": "Our new quick sign up takes less than a minute",
+		"no_account_yet": "Don't have an account yet?",
+		"no_app_required": "Most popular slots are available on IOS or Android. No app required",
+		"no_bonuses_avaliable": "No Bonuses Avaliable.",
+		"no_games_avaliable": "No Games Avaliable",
+		"no_notifications_avaliable": "No Notifications available.",
+		"no_pm_avaliable": "No payment methods avaliable.",
+		"no_players": "No Players.",
+		"no_receipts_avaliable": "No Receipts avaliable.",
+		"no_records_available": "No Records available.",
+		"no_winners_list_available": "No Winners List Available",
+		"not_receive_link": "Didn’t receive the link?",
+		"payment_steps": "Select your payment method",
+		"play_for_free_or_with_real_money": "Play for free ot bet real money. the choice is yours.",
+		"playing_in_60_seconds": "Start playing in less than 60 seconds",
+		"play_favourite_casino_games": "Play your favourite casino games",
+		"prize_pool": "Prize pool",
+		"profile_note": "Here's an overview of your personal information. You can edit your address as well as your SMS and email preferences.",
+		"reality_check_note": "In this section you are able to set a Reality Check, which will remind you how long you've been playing at Praise Casino. Activate the Reality Check by selecting a time frame and we'll remind you with a pop-up when your chosen time frame is up. The Reality check countdown will start immediately when you play a game.",
+		"recieve_sms_and_promo_acceptance": "I want to receive emails and SMS's about offers, new games, and other news.",
+		"registration_processing_note_1": "Processing of personal data during registration",
+		"registration_processing_note_2": "By accepting these terms, you give your consent to certain processing of your personal data already during registration.",
+		"registration_processing_note_3": "The data processed includes verification of your name and email as well as a process a through which certain information, which may include personal data, is collected from reliable third party look-up sources (always in compliance with applicable laws on data protection) and pre-populated in the registration flow.",
+		"registration_processing_note_4": "Our purpose is to simplify your sign-up process, ensure accuracy of your details, ensure that we can perform our contractual obligations and ensure that we are compliant with all legal obligations. The registration flow may in no event be used as an information or tracking service and by accepting the terms and conditions you represent that you are the person whose details have been entered into during registration.",
+		"reset_pw_link_sent": "Reset password link has been sent to your email address.",
+		"se_limit_restrict_access": "You have set a Self Exclusion Limit If you have any questions.",
+		"self_excution_note": "Should you feel that you have fallen into excessive playing patterns, we recommend that you exclude yourself from playing. The minimum period for self-exclusion is 1 day. Once the exclusion has expired, you can contact our Customer Support and either return to playing or choose to extend the exclusion period. Should you wish to return to playing, the decision comes into effect immediately.",
+		"send_code": "We will send you a code. Enter it in the next step",
+		"send_email_to_confirm_account": "We will send you a confirmation email to confirm your account",
+		"sent_code_to_mobile_number": "We have sent the code to your mobile number",
+		"sign_up_in_60_seconds": "Sign up in less than 60 seconds",
+		"sign_up_take_60_seconds": "It take less than 60 seconds to sign up!",
+		"stand_out_from_crowd": "stand out from the crowd",
+		"start_playing": "Start playing!",
+		"successfully_se_logout": "Now you’ll be logged out. For additional information,",
+		"successfully_se_locked_account": "You've successfully self-excluded, your account has been locked for selected period.",
+		"successfully_timeout_able_to_play": "Now You will not be able to play and make deposits during this period. For additional information,",
+		"successfully_timeout_locked_account": "You've successfully locked your account for selected period.",
+		"then_forgot_pw_or": "then 'forgot your password?' or",
+		"time_out_note": "If you feel like you're playing too much, we suggest you take a time out from playing. You can take a time out from one day up to 6 weeks and you won't be able to open up your account during your chosen period of time.",
+		"ty_4_choosing_us_and_loyalty_note": "The number of slot hunters is growing, and we are going to celebrate it with the week-long tournament and the drastically raised prize pool. Furthermore, this time the treasures will be shared among 270 bravest hunters.",
+		"unlock_token_expired": "Your unlock token has been expired or invalid.",
+		"verify": "Verify",
+		"wager_limit_note": "Set a limit to how much you can lose over a specific period of time. Limiting wagers will allow you control the amount that you play. This limit calculates the value of all bets placed with real money in casino games. You won’t be able to play any game once the limit has been reached. When you set or decrease the limit, it gets activated immediately, but if you wish increase or revoke it, the process will take 24 hours.",
+		"widest_selection_of_premium_video_slot_machines": "The widest selection of premium video slot machines.",
+		"withdraw_tax_free_winnings": "Withdraw your tax-free winnings fast and secure",
+		"withdrawals_support_15_payment_options": "Ultrafast withdrawals. Support for 15 payment options",
+		"what_makes": "What makes",
+		"you_can_also": "You can also",
+		"standard": "Standard Bonuses",
+		"highroller": "Highroller Bonuses",
+		"a_couple_of_easy_questions": "A couple of easy questions",
+		"login_and_collect": "LOGIN AND COLLECT YOUR",
+		"first_deposit_bonus": "FIRST DEPOSIT BONUS!",
+		"your_progress": "Your progress",
+		"discover_your": "DISCOVER YOUR",
+		"favourite_games": "FAVORITE GAMES NOW!",
+		"start_in": "Starts in",
+		"promotion_ends_in": "Promotion ends in",
+		"min": "MIN",
+		"max": "MAX",
+		"pending": "pending",
+		"discarded": "discarded",
+		"i_dont_want_to_recieve_any_bonuses": "I DON'T WANT TO RECIEVE ANY BONUSES",
+		"deposit_and_play": "DEPOSIT & PLAY",
+		"search_games": "Search games",
+		"you_must_be_logged_in_to_play_this_game": "You must be logged in to be able to play this game",
+		"document_upload": "The only accepted formats are .jpg and .png. The maximum file size allowed is 2 MB.",
+		"documents_identity_primary": "Driver’s license, photo ID, passport, or other official document.",
+		"documents_identity_selfie_id": "You can send a selfie as proof of identity with the photo ID/passport in your hands. The selfie must be a single photo that shows your face and the photo ID/passport information clearly.",
+		"documents_payments": "For payments, you must send a copy of bank statement, screenshot from your Skrill page or any other payment method that shows the deposit.",
+		"documents_address": "Phone bill, bank statement in your name, or a utility bill in your name that clearly shows your full name and address.",
+		"documents_identity_more_info": "Proof of identity can only be obtained by sending a valid photo ID, passport, driving license, or any other government-issued ID. You need to send both the front and back of the ID card. The documents must not be expired (must hold valid data). The documents sent must have an expiry date. The photo on the document must not be altered in any way. Your date of birth must be clearly visible. Watermarks on the document also need to be clearly visible.",
+		"documents_payments_more_info": "The screenshot must show the deposit and display the company name. It must also display the amount paid.",
+		"documents_address_more_info": "Proof of address can only be obtained by a phone bill, bank statement in your name that displays the name and address clearly. Copy of bank statements are also accepted. They must show your FULL address including the post/zip codes. The document must also display the official logo of the issuing company/ The bill must be dated within the last 90 days. The document should be displayed in full.",
+		"available_bonuses": "Available Bonuses"
+	},
+	"title": {
+		"account_not_confirmed": "Your Account Is Not Confirmed",
+		"account_not_locked": "Account is not Locked",
+		"account_confirmed": "Account Successfully Confirmed",
+		"account_locked": "Account Locked",
+		"account_unlocked": "Account Unlocked Successfully",
+		"amount": "Amount",
+		"banking": "Banking",
+		"bet_level": "Bet Level",
+		"bonus": "Bonus",
+		"bonus_of_day": "Bonus of day",
+		"bonuses": "Bonuses",
+		"blackjack": "Blackjack",
+		"roulette": "Roulette",
+		"baccarat": "Baccarat",
+		"poker": "Poker",
+		"card_games": "Card Games",
+		"others": "Others",
+		"can_login_now": "You can now login.",
+		"change_password": "Change Password",
+		"choose_one_offer": "Choose one of the offers",
+		"collect_your_bonus": "Collect your bonus",
+		"confirm_details": "Confirm your details",
+		"confirm_verification": "Confirm Verification",
+		"confirm_your_account": "Confirm your Account",
+		"date": "Date",
+		"deposit": "Deposit",
+		"deposit_methods": "DEPOSIT METHODS",
+		"during_registration": "During Registration",
+		"email_sent": "Email Sent",
+		"enter_amount": "Enter Amount",
+		"select_currency": "Select Currency",
+		"fee": "FEE",
+		"faq": "Praise Casino FAQ",
+		"fast_payouts": "Fast payouts",
+		"fast_sign_up": "Fast sign up",
+		"forgot_password": "Forgot Password",
+		"freespins": "Freespins",
+		"games": "Games",
+		"jackpots": "JACKPOTS",
+		"last_pm_used": "Last payment method used",
+		"latest_winners": "LATEST WINNERS",
+		"limit_per_transation": "MIN/MAX LIMIT PER TRANSACTION",
+		"link_expired": "Link Expired.",
+		"live_casino": "LIVE CASINO",
+		"login_to_praise_casino": "Login to PRAISE CASINO",
+		"new_games": "NEW GAMES",
+		"mobile": "Mobile",
+		"notifications": "Notifications",
+		"now_logged_in": "You are now logged in!",
+		"our_games": "OUR GAMES",
+		"our_latest_winners": "OUR LATEST WINNERS",
+		"password_changed": "Password changed!",
+		"payment_mode": "Payment Mode",
+		"period": "Period",
+		"place": "Place",
+		"points": "Points",
+		"popular_games": "POPULAR GAMES",
+		"praise_casino": "Praise Casino",
+		"prize": "Prize",
+		"pay_n_play": "Pay N Play",
+		"processing_time": "PROCESSING TIME",
+		"real_money": "Real Money",
+		"seems_like_already_account": "Seems like you already have an account",
+		"set_logins": "Set logins",
+		"slots": "Slots",
+		"start_playing": "Start playing",
+		"start_with_email": "Start with email",
+		"status": "Status",
+		"successful_registration": "Successful registration",
+		"successful_se": "Successful self-exclusion",
+		"successful_time_out": "Successful Time Out",
+		"suppliers": "Suppliers",
+		"transactions": "Transactions",
+		"ty_4_choosing_us_and_loyalty": "Thank you for choosing us and your loyalty!",
+		"type": "TYPE",
+		"unlock_account": "Unlock your Account",
+		"username": "Username",
+		"wager": "Wager",
+		"want_to_close": "Are you sure you want to close?",
+		"where_you_live": "Where do you live?",
+		"why_not_try_us": "Why not try us out?",
+		"withdraw_methods": "WITHDRAW METHODS",
+		"withdrawal_methods": "Withdrawal methods",
+		"withdrawal": "Withdrawal",
+		"your_account_locked": "Your Account is Locked",
+		"top_players": "Top players",
+		"standard": "Standard",
+		"highroller": "Highroller",
+		"upload_document": "Upload a Document",
+		"min_deposit": "Min Deposit",
+		"upcoming": "upcoming",
+		"going": "going",
+		"finished": "finished",
+		"sign_up_to_praise_casino": "SIGN UP TO PRAISE CASINO",
+		"min": "MIN",
+		"max": "MAX",
+		"level": "LEVEL",
+		"important_information": "Important Information",
+		"verification": "Verification",
+		"documents_identity": "Identity",
+		"documents_primary": "Primary",
+		"documents_selfie_id": "Selfie & ID",
+		"documents_payments": "Payment",
+		"documents_address": "Address",
+		"documents_identity_more_info": "Proof of Identity",
+		"documents_payments_more_info": "Payment",
+		"documents_address_more_info": "Proof of Address"
+	},
+	"game_categories": {
+		"all_games": "All Games",
+		"new_games": "New Games",
+		"popular_games": "Popular Games",
+		"live_casino": "Live Casino",
+		"megaways": "Megaways",
+		"epic_wins_over*10.000": "EPIC WINS OVER X10,000",
+		"classic_fruit_machines": "Classic Fruit Machines",
+		"win_both_ways": "Win Both Ways",
+		"cluster_plays": "Cluster Plays",
+		"blackjack": "Blackjack",
+		"roulette": "Roulette",
+		"baccarat": "Baccarat",
+		"poker": "Poker",
+		"card_games": "Card Games",
+		"jackpot_games": "Jeux de jackpot",
+		"others": "Others"
+	}
+}

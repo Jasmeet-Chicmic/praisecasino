@@ -1,0 +1,103 @@
+<div class="signupForm login_mobile" *ngIf="!closeModal;else closePage" role="document">
+
+	<div class="modal-body">
+		<div class="singPupForm d-flex">
+			<!-- End Left Side Bar-->
+			<aside class="form_rht_sidebar">
+				<button type="button" (click)="close()" class="close" data-dismiss="modal" aria-label="Close">
+					<svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path
+							d="M6.4459 5L9.70027 8.25436C10.0989 8.65304 10.1012 9.29712 9.69918 9.69918C9.29991 10.0985 8.65272 10.0986 8.25436 9.70027L5 6.4459L1.74564 9.70027C1.34696 10.0989 0.702876 10.1012 0.300817 9.69918C-0.0984575 9.29991 -0.0986209 8.65272 0.299735 8.25436L3.5541 5L0.299735 1.74564C-0.0989423 1.34696 -0.101241 0.702876 0.300817 0.300817C0.700092 -0.0984575 1.34728 -0.0986208 1.74564 0.299735L5 3.5541L8.25436 0.299735C8.65304 -0.0989423 9.29712 -0.101241 9.69918 0.300817C10.0985 0.700092 10.0986 1.34728 9.70027 1.74564L6.4459 5Z"
+							fill="#F34119" />
+					</svg>
+				</button>
+
+				<form *ngIf="step == STEPS.LOGIN_FORM" class="form_screens login_form form-horizontal scroll"
+					[formGroup]="form" (ngSubmit)="onSubmit()">
+					<div class="sign_logo pt-3 pb-4">
+						<span><img src="assets/img/logo.svg" width="167" alt="Praise Casino" /></span>
+					</div>
+					<div class="form-contents">
+						<div class="form-fields">
+							<!-- <h6>PRAISE CASINO</h6> -->
+							<div class="fieldset">
+								<label translate>forms.label.email</label>
+								<div class="form-group">
+									<input type="email" class="form-control" formControlName="email"
+										placeholder="{{getTranslatedText('forms.placeholder.enter_your_email')}}" />
+									<display-field-error fieldName="email" [formControls]="formControls">
+									</display-field-error>
+								</div>
+							</div>
+							<div class="fieldset">
+								<label translate>forms.label.password</label>
+								<div class="form-group">
+									<input [type]="show ? 'text' : 'password'" class="form-control"
+										formControlName="password"
+										placeholder="{{getTranslatedText('forms.placeholder.enter_password')}}"
+										autocomplete="on" />
+									<span class="input-pwd" [ngClass]="(show) ? 'show': 'hide'"
+										(click)="show=!show"></span>
+									<display-field-error fieldName="password" [formControls]="formControls">
+									</display-field-error>
+								</div>
+							</div>
+							<div class="fieldset">
+								<div class="form-group forgot_txt">
+									<a
+										(click)="openForgotPasswordModal()">{{'links_text.forgot_password' | translate }}</a>
+								</div>
+							</div>
+							<div class="fieldset">
+								<div class="form-group">
+									<ngx-recaptcha2 *ngIf="showCaptcha && captchaVersion == 2" [siteKey]="siteKey"
+										formControlName="captcha"></ngx-recaptcha2>
+								</div>
+							</div>
+
+							<div class="form-group button-wrapper text-center">
+								<button type="submit" class="btn btn-md btn-primary text-uppercase">
+									{{'links_text.log_in' | translate }} <i class="ml-2"><img
+											src="assets/img/icons/arrow-right_icon.svg" width="20" alt="" /></i>
+								</button>
+							</div>
+
+							<div class="form-group">
+								<div class="no_account text-center">
+									{{'text.no_account_yet' | translate}}
+									<a (click)="openSignUpModal()">{{'links_text.register_here' | translate }}</a>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</form>
+
+			</aside>
+		</div>
+	</div>
+
+</div>
+
+<ng-template #closePage>
+	<div class="signupForm" role="document">
+
+		<div class="modal-body">
+			<div class="singPupForm d-flex p-4 align-items-center">
+				<div class="cancel-confirm">
+					<div class="cancel-form w-100 text-center">
+						<h2 class="mb-4" translate>title.why_not_try_us</h2>
+						<p translate> text.new_quick_login </p>
+						<div class="btn-contain btn_column d-flex flex-column">
+							<button (click)="close('back')"
+								class="btn btn-md btn-primary">{{'links_text.back' | translate }}</button>
+							<button (click)="close('yes')"
+								class="btn btn-md btn-transparent">{{'links_text.close' | translate }}</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</ng-template>

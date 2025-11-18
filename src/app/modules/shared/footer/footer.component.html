@@ -1,0 +1,28 @@
+<div class="container-fluid">
+  <div class="wrapper">
+    <footer class="footer text-center">
+      <span class="f-logo d-inline-block"><img src="assets/img/logo.svg" width="167" alt="CASINO"
+          class="img-fluid" /></span>
+      <ul class="f-menu text-uppercase list-unstyled mb-0 mb-md-3">
+        <li><a [routerLink]="'/about-us'">{{'links_text.about_us' | translate }}</a></li>
+        <li><a [routerLink]="'/privacy-policy'">{{'links_text.privacy_policy' | translate}}</a></li>
+        <li><a [routerLink]="'/responsible-gaming'">{{'links_text.responsible_gaming' | translate }}</a></li>
+        <li><a [routerLink]="'/terms-and-conditions'">{{'links_text.terms_and_conditions' | translate}}</a></li>
+      </ul>
+      <ul class="f-menu text-uppercase list-unstyled">
+        <li><a [routerLink]="'/game-rules'">{{'links_text.game_rules' | translate }}</a></li>
+        <li><a [routerLink]="'/complaints'">{{'links_text.complaints' | translate }}</a></li>
+        <li><a [routerLink]="'/registration-procedure'">{{'links_text.registration_procedure' | translate }}</a></li>
+      </ul>
+      <div [innerHtml]="footerContent" class="mt-4 mt-md-0"></div>
+      <div class="f-logos d-flex justify-content-center align-items-center">
+        <a routerLlink="."><img src="assets/img/front/MGA-LOGO.png" alt="" class="img-fluid" /></a>
+        <a routerLlink="."><img src="assets/img/front/GAMBLER-LOGO.png" alt="" class="img-fluid" /></a>
+        <a routerLlink="."><img src="assets/img/front/gamcare.svg" alt="" class="img-fluid" /></a>
+        <a routerLlink="."><img src="assets/img/front/gamblers_anonymous.svg" alt="" class="img-fluid" /></a>
+        <a routerLlink="."><img src="assets/img/front/gambling_therapy.svg" alt="" class="img-fluid" /></a>
+        <a routerLlink="." class="teenager"><img src="assets/img/front/Union.svg" alt="" class="img-fluid" /></a>
+      </div>
+    </footer>
+  </div>
+</div>

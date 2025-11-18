@@ -1,0 +1,28 @@
+<div class="title-new">
+  <h2 [ngClass]="{'title_size': smallTitle}" translate>title.our_latest_winners</h2>
+</div>
+<div class="winnner_list">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="rTable">
+        <ng-container *ngIf="winners?.length>0; else empty">
+          <div class="rTableRow" *ngFor="let winner of winners" (click)="playGame(winner)">
+            <div class="rTableCell">
+              <i class="mr-3"><img src="{{winner.game_table_image_path}}" class="img-fluid" /></i>
+              <span>{{getName(winner.nickname)}}</span>
+            </div>
+            <div class="rTableCell">{{winner.game_title}}</div>
+            <div class="rTableCell text-right">{{winner.humanized_win}}</div>
+          </div>
+
+        </ng-container>
+
+      </div>
+    </div>
+  </div>
+</div>
+<ng-template #empty>
+  <div class="no-result text-center py-2 border-0">
+    <span translate>text.no_winners_list_available</span>
+  </div>
+</ng-template>

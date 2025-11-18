@@ -1,0 +1,105 @@
+@import '../../../../assets/css/base.scss';
+::ng-deep{
+    .modal-content{
+        background-color: transparent!important;
+    }
+}
+input.ng-valid  {
+    border-bottom: 1px solid #42A948; /* green */
+}
+.ng-touched.ng-invalid:not(form)  {
+    border-bottom: 1px solid #a94442; /* red */
+}
+.input-fields[readonly]{
+    border: $none;
+    cursor: default;
+}
+
+// Switch Toggle
+.switch_toggle {
+	flex-wrap: wrap;
+	span {
+		padding:10px 15px;
+		color:$grey-color8;
+		&:last-child {
+			color:$purple-dark-color;
+		}
+    }
+    &.advanced_toggle {
+        
+    }
+}
+.switch {
+	margin:0;
+    height:40px;
+	min-width:70px;   
+    overflow:hidden;
+	position:$relative;   
+    display:$inline-block;
+	z-index:1;
+	&.log_switch {
+		position:$relative;
+		left:10px;
+		top:10px;
+	}
+    input {
+        @include opacity(0); 
+        width:0;
+        height:0;
+    }
+}
+
+.slider {
+    background-color: #2e2c31;
+	color:$white-color;
+    cursor: pointer;
+	position:$absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transition: .4s;
+    -webkit-transition: .4s;
+    &::before {
+        content: "";
+        position:$absolute;
+        height:31px;
+        width:31px;
+        left:5px;
+        bottom:4px;
+        text-indent:7px;
+        padding-left:25px;
+        transition:.4s;
+        -webkit-transition:.4s;
+		background-color:$base-color;		
+	}
+}
+
+.switch input:checked + .slider {
+  background-color: #242334;
+  &::before {
+	background-color:$purple-dark-color;
+  }
+}
+
+.switch input:checked + .slider:before {
+    content: '';
+    transform: translateX(30px);
+}
+.switch input:checked + .slider:after {
+    content: ""; 
+	left: 11px;
+}
+
+.slider.round {
+    @include border-radius (34px);
+    &::before {        
+        @include border-radius (50%);
+    }
+    &::after {        
+        content: ""; 
+        position: $absolute;
+        top: 5px;
+        left: 35px;
+    }
+}
